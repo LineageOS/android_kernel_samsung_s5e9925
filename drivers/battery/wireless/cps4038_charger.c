@@ -6208,7 +6208,11 @@ static int mfc_chg_parse_dt(struct device *dev,
 		pr_info("%s: mis_align_guide, vout:%d, offset:%d\n", __func__,
 			pdata->mis_align_target_vout, pdata->mis_align_offset);
 	}
+#if defined(CONFIG_MACH_R11S_EUR_OPENX) || defined(CONFIG_MACH_R11S_KOR_SINGLEX)
 	pdata->unknown_cmb_ctrl = of_property_read_bool(np, "battery,unknown_cmb_ctrl");
+#else
+	pdata->unknown_cmb_ctrl = true;
+#endif
 	pdata->default_clamp_volt = of_property_read_bool(np, "battery,default_clamp_volt");
 	if (pdata->default_clamp_volt)
 		pr_info("%s: default_clamp_volt(%d)\n", __func__, pdata->default_clamp_volt);
