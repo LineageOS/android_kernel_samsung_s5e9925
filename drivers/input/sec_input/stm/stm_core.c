@@ -1249,7 +1249,11 @@ static void stm_ts_parse_dt(struct device *dev, struct stm_ts_data *ts)
 		ts->lpmode_change_delay = 5;
 
 	ts->support_mutual_raw = of_property_read_bool(np, "stm,support_mutual_raw");
+#if defined(CONFIG_MACH_R11S_EUR_OPENX) || defined(CONFIG_MACH_R11S_KOR_SINGLEX)
 	ts->support_grip_cmd_v2 = of_property_read_bool(np, "stm,support_grip_cmd_v2");
+#else
+	ts->support_grip_cmd_v2 = true;
+#endif
 
 	input_info(true, dev, "%s: lpmode_change_delay:%d, support_mutual_raw:%d, support_grip_cmd_v2:%d\n",
 			__func__, ts->lpmode_change_delay, ts->support_mutual_raw, ts->support_grip_cmd_v2);	
