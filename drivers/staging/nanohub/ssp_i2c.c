@@ -105,6 +105,11 @@ int ssp_send_cmd(struct ssp_data *data, char command, int arg)
 
 	ssp_dbg("[SSP]: %s - command 0x%x %d\n", __func__, command, arg);
 
+	if ((u8)command == MSG2SSP_AP_STATUS_WAKEUP)
+		ssp_send_cmd(data, MSG2SSP_AP_STATUS_SCONTEXT_WAKEUP, 0);
+	else if ((u8)command == MSG2SSP_AP_STATUS_SLEEP)
+		ssp_send_cmd(data, MSG2SSP_AP_STATUS_SCONTEXT_SLEEP, 0);
+
 	return SUCCESS;
 }
 
